@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatArchive</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel panel-hero">
+        <h1>ChatArchive</h1>
+        <button id="saveBtn">Save Conversation</button>
+        <div id="status" class="status">Ready.</div>
+        <div id="statusAdLine" class="status-ad hidden"></div>
+      </section>
+
+      <section id="previewPanel" class="panel hidden">
+        <h2>Confirm Save</h2>
+        <label>
+          Title
+          <input id="previewTitleInput" type="text" />
+        </label>
+        <label>
+          Tags (comma-separated)
+          <input id="previewTagsInput" type="text" placeholder="work, prompt, idea" />
+        </label>
+        <p id="previewMeta" class="preview-meta"></p>
+        <div class="preview-actions">
+          <button id="confirmSaveBtn">Confirm Save</button>
+          <button id="cancelPreviewBtn" class="secondary">Cancel</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <input id="searchInput" type="search" placeholder="Search conversations" />
+        <div class="filters">
+          <label>
+            Tags
+            <input id="tagFilterInput" type="text" placeholder="work, prompt" />
+          </label>
+          <label>
+            From
+            <input id="fromDateInput" type="date" />
+          </label>
+          <label>
+            To
+            <input id="toDateInput" type="date" />
+          </label>
+          <button id="clearFilterBtn" class="secondary">Clear</button>
+        </div>
+        <div class="toolbar">
+          <button id="exportFilteredMdBtn">Export Filtered MD</button>
+        </div>
+        <ul id="conversationList" class="conversation-list"></ul>
+      </section>
+
+      <section id="detail" class="panel detail">
+        <p>Select a conversation to view details.</p>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

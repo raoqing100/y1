@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="116" fill="url(#bg3)"/>
+  <circle cx="256" cy="256" r="198" fill="#0A1538" fill-opacity="0.28"/>
+  <rect x="118" y="120" width="276" height="72" rx="22" fill="url(#card1)" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="6"/>
+  <rect x="94" y="212" width="324" height="76" rx="24" fill="url(#card2)" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="6"/>
+  <rect x="126" y="306" width="260" height="72" rx="22" fill="url(#card3)" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="6"/>
+  <path d="M258 142L282 214H336L292 258L310 324L258 286L206 324L224 258L180 214H234L258 142Z" fill="#FFE45E"/>
+  <circle cx="351" cy="151" r="13" fill="#FF4F8B"/>
+  <defs>
+    <linearGradient id="bg3" x1="40" y1="30" x2="476" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E7A7"/>
+      <stop offset="0.5" stop-color="#00A6FF"/>
+      <stop offset="1" stop-color="#0057FF"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="122" y1="126" x2="372" y2="189" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3EF7D0"/>
+      <stop offset="1" stop-color="#5CC9FF"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="100" y1="220" x2="403" y2="283" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47D3FF"/>
+      <stop offset="1" stop-color="#7A8BFF"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="132" y1="314" x2="372" y2="372" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#66C7FF"/>
+      <stop offset="1" stop-color="#7E6DFF"/>
+    </linearGradient>
+  </defs>
+</svg>

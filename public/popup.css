@@ -1,0 +1,183 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  width: 420px;
+  background: #f4f6f8;
+  color: #17202a;
+}
+
+.app {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #d8e1e8;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.panel-hero {
+  position: relative;
+  padding-right: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: #0f6b58;
+  color: #ffffff;
+}
+
+button.secondary {
+  background: #5f6b78;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #345;
+}
+
+.status.error {
+  color: #8a1d1d;
+}
+
+.status-ad {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #0f6b58;
+  background: #e9f7f2;
+  border: 1px solid #c7eadf;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+#searchInput,
+.panel label input[type="text"],
+.filters input[type="date"] {
+  width: 100%;
+  border: 1px solid #c6d1da;
+  border-radius: 8px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.panel label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: #345;
+}
+
+#searchInput {
+  margin-bottom: 8px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.filters label {
+  font-size: 12px;
+  color: #345;
+}
+
+.preview-meta {
+  margin: 8px 0;
+  font-size: 12px;
+  color: #345;
+}
+
+.preview-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar {
+  margin-top: 8px;
+}
+
+.conversation-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 170px;
+  overflow: auto;
+}
+
+.list-item {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  background: #eef4f9;
+  color: #17202a;
+}
+
+.list-item span {
+  font-size: 12px;
+  color: #476;
+}
+
+.list-item em {
+  font-size: 11px;
+  color: #5f6b78;
+  font-style: normal;
+}
+
+.detail {
+  max-height: 260px;
+  overflow: auto;
+}
+
+.message {
+  margin-top: 10px;
+  border-top: 1px solid #dde6ed;
+  padding-top: 8px;
+}
+
+.message h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.message pre {
+  white-space: pre-wrap;
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
