@@ -1,7 +1,7 @@
-import type { StoredConversation } from "./shared/types";
+﻿import type { StoredConversation } from "./shared/types";
 
 const DB_NAME = "chatarchive";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_CONVERSATIONS = "conversations";
 
 function openDb(): Promise<IDBDatabase> {
@@ -10,9 +10,22 @@ function openDb(): Promise<IDBDatabase> {
 
     request.onupgradeneeded = () => {
       const db = request.result;
-      const store = db.createObjectStore(STORE_CONVERSATIONS, { keyPath: "id" });
-      store.createIndex("updatedAt", "updatedAt", { unique: false });
-      store.createIndex("contentHash", "contentHash", { unique: false });
+      let store: IDBObjectStore;
+      if (!db.objectStoreNames.contains(STORE_CONVERSATIONS)) {
+        store = db.createObjectStore(STORE_CONVERSATIONS, { keyPath: "id" });
+      } else {
+        store = request.transaction!.objectStore(STORE_CONVERSATIONS);
+      }
+
+      if (!store.indexNames.contains("updatedAt")) {
+        store.createIndex("updatedAt", "updatedAt", { unique: false });
+      }
+      if (!store.indexNames.contains("contentHash")) {
+        store.createIndex("contentHash", "contentHash", { unique: false });
+      }
+      if (!store.indexNames.contains("platformContentHash")) {
+        store.createIndex("platformContentHash", "platformContentHash", { unique: false });
+      }
     };
 
     request.onsuccess = () => resolve(request.result);
@@ -30,7 +43,19 @@ function promisifyRequest<T>(request: IDBRequest<T>): Promise<T> {
 function hydrateConversation(raw: StoredConversation): StoredConversation {
   const tags = Array.isArray(raw.tags) ? raw.tags : [];
   const searchableText = raw.searchableText ?? "";
-  return { ...raw, tags, searchableText };
+  const platform = raw.platform ?? (
+    raw.sourceUrl.includes("gemini.google.com")
+      ? "gemini"
+      : raw.sourceUrl.includes("claude.ai")
+        ? "claude"
+        : raw.sourceUrl.includes("doubao.com")
+          ? "doubao"
+          : raw.sourceUrl.includes("deepseek.com")
+            ? "deepseek"
+            : "chatgpt"
+  );
+  const platformContentHash = raw.platformContentHash ?? `${platform}:${raw.contentHash}`;
+  return { ...raw, platform, tags, searchableText, platformContentHash };
 }
 
 export async function saveConversation(conversation: StoredConversation): Promise<void> {
@@ -48,12 +73,13 @@ export async function saveConversation(conversation: StoredConversation): Promis
   db.close();
 }
 
-export async function findByContentHash(contentHash: string): Promise<StoredConversation | null> {
+export async function findByContentHash(platform: string, contentHash: string): Promise<StoredConversation | null> {
+  const platformContentHash = `${platform}:${contentHash}`;
   const db = await openDb();
   const tx = db.transaction(STORE_CONVERSATIONS, "readonly");
   const store = tx.objectStore(STORE_CONVERSATIONS);
-  const index = store.index("contentHash");
-  const result = await promisifyRequest(index.get(contentHash));
+  const index = store.index("platformContentHash");
+  const result = await promisifyRequest(index.get(platformContentHash));
   db.close();
   if (!result) {
     return null;
@@ -122,17 +148,21 @@ export async function queryConversations(
   query: string,
   fromIso?: string,
   toIso?: string,
-  tags: string[] = []
+  tags: string[] = [],
+  platform?: string
 ): Promise<StoredConversation[]> {
   const all = await listConversations();
   const normalized = query.trim().toLowerCase();
   const normalizedTags = tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean);
+  const normalizedPlatform = platform?.trim().toLowerCase();
 
   return all.filter((item) => {
     const matchText = normalized ? item.searchableText.includes(normalized) : true;
     const itemTags = (item.tags ?? []).map((tag) => tag.toLowerCase());
     const matchTags = normalizedTags.length === 0 || normalizedTags.every((tag) => itemTags.includes(tag));
-    return matchText && matchTags && inDateRange(item, fromIso, toIso);
+    const matchPlatform = !normalizedPlatform || normalizedPlatform === "all" || item.platform === normalizedPlatform;
+    return matchText && matchTags && matchPlatform && inDateRange(item, fromIso, toIso);
   });
 }
+
 

@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#C8E2EF" stroke-width="2"/>
+  <path d="M126 204C126 184 137 166 154 156L278 88C313 68 356 93 356 132V236C356 256 345 274 328 284L204 352C169 372 126 347 126 308V204Z" fill="url(#shape1)"/>
+  <path d="M156 292C156 274 166 258 181 249L300 182C331 165 368 188 368 223V308C368 326 358 342 343 351L224 418C193 435 156 412 156 377V292Z" fill="url(#shape2)"/>
+  <rect x="182" y="184" width="148" height="148" rx="36" fill="#103456" stroke="#5BD7E7" stroke-width="2"/>
+  <path d="M223 242V226C223 202 242 183 266 183C290 183 309 202 309 226V242H290V226C290 213 279 202 266 202C253 202 242 213 242 226V242H223Z" fill="#E8FCFF"/>
+  <rect x="215" y="234" width="102" height="82" rx="20" fill="#E1F8FC"/>
+  <circle cx="266" cy="268" r="10" fill="#138FB3"/>
+  <rect x="261" y="277" width="10" height="18" rx="5" fill="#138FB3"/>
+  <defs>
+    <linearGradient id="bg" x1="46" y1="24" x2="480" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FDFF"/>
+      <stop offset="1" stop-color="#E2F1FA"/>
+    </linearGradient>
+    <linearGradient id="shape1" x1="144" y1="100" x2="336" y2="324" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9FEFF3"/>
+      <stop offset="1" stop-color="#39D0DF"/>
+    </linearGradient>
+    <linearGradient id="shape2" x1="176" y1="184" x2="352" y2="406" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#51D5E4"/>
+      <stop offset="1" stop-color="#11B8D3"/>
+    </linearGradient>
+  </defs>
+</svg>

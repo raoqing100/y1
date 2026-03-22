@@ -18,4 +18,5 @@ Chrome Web Store requires public URLs for your privacy policy (and ideally suppo
 
 - URLs are publicly accessible in incognito mode.
 - HTTPS is enabled.
-- Contact placeholders in support page are replaced.
+- Contact details are real (no placeholders like `yourname` / `your-domain.com`).
+- Privacy policy "Last updated" date matches current release.

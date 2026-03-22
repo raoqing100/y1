@@ -10,7 +10,8 @@
 1. Popup main screen (save + filters + list)
 2. Pre-save preview panel (editable title/tags)
 3. Conversation detail + export buttons
-4. Batch export button with filtered list
+4. Batch export buttons (MD + PDF) with filtered list
+5. Advanced tools section (JSON import + PDF style selector)
 
 ## Screenshot tips
 

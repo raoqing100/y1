@@ -11,7 +11,8 @@ await build({
   entryPoints: {
     background: "src/background.ts",
     content: "src/content.ts",
-    popup: "src/popup.ts"
+    popup: "src/popup.ts",
+    print: "src/print.ts"
   },
   bundle: true,
   format: "esm",

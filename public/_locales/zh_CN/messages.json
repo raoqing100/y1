@@ -1,0 +1,13 @@
+﻿{
+  "extName": {
+    "message": "ChatSaver"
+  },
+  "extDesc": {
+    "message": "本地保存 ChatGPT、Gemini、Claude、豆包、DeepSeek 对话，支持搜索、筛选与导出。"
+  },
+  "actionTitle": {
+    "message": "ChatSaver"
+  }
+}
+
+

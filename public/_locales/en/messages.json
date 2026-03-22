@@ -1,0 +1,13 @@
+﻿{
+  "extName": {
+    "message": "ChatSaver"
+  },
+  "extDesc": {
+    "message": "Save current ChatGPT, Gemini, Claude, Doubao, and DeepSeek conversations locally."
+  },
+  "actionTitle": {
+    "message": "ChatSaver"
+  }
+}
+
+

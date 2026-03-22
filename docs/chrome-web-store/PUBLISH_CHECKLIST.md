@@ -12,13 +12,19 @@
 
 - [ ] Privacy policy is publicly accessible via HTTPS URL
 - [ ] Support page is publicly accessible via HTTPS URL
+- [ ] Privacy policy/support URLs are final production URLs (no placeholder domains/emails)
 - [ ] Store description matches actual behavior
 - [ ] No misleading claims (for example: "official OpenAI product")
 - [ ] Clear disclaimer: independent project, not affiliated with OpenAI
 
 ## 3. Permission review
 
-- [ ] `host_permissions` restricted to ChatGPT domains only
+- [ ] `host_permissions` match only supported platforms in code:
+  - [ ] `chatgpt.com` / `chat.openai.com`
+  - [ ] `gemini.google.com`
+  - [ ] `claude.ai`
+  - [ ] `doubao.com` / `www.doubao.com`
+  - [ ] `deepseek.com` / `www.deepseek.com` / `chat.deepseek.com`
 - [ ] No `<all_urls>` permission
 - [ ] Only minimum required permissions are used
 - [ ] Reviewer notes explain each permission
@@ -36,6 +42,7 @@
 - [ ] Upload extension ZIP
 - [ ] Fill listing title, short description, full description
 - [ ] Fill privacy tab/data disclosure
+- [ ] In privacy tab, disclose website content handling as local processing/storage (not transmitted)
 - [ ] Add privacy policy URL
 - [ ] Add support URL
 - [ ] Submit for review
